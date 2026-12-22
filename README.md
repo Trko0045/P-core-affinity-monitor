@@ -141,3 +141,7 @@ The exit code is the number of failed tests.
 - Original affinity is restored on quit
 - Errors are reported once per process
 - Input validation, strict mode, C# split into its own file, self-tests
+
+
+Fivem made some changes so my cpu was lagging when driving fast through the world, this fixes that, and has auto detection for hybrud cpu 
+so if you ever had issues try it out, everything is open source - its just a simple tool 
