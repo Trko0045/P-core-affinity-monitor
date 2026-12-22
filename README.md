@@ -6,6 +6,8 @@ Keeps your games on the right cores of a hybrid CPU (P-cores, E-cores, LP E-core
 It was written for FiveM, and you can add any other game.
 
 ## Features
+<img width="1097" height="573" alt="image" src="https://github.com/user-attachments/assets/3f46dc02-5388-4866-8201-5a6370b5307b" />
+<img width="888" height="541" alt="image" src="https://github.com/user-attachments/assets/9207d413-3178-4fd0-bbce-eaa990079974" />
 
 - Automatic CPU detection, including low-power E-cores
 - Add, remove and edit games from a menu, also while monitoring
