@@ -107,11 +107,8 @@ end it in Task Manager. Windows Terminal may ignore the hide request.
 If `games.json` is broken, it is copied to `games.json.bad` and defaults are used.
 <img width="1101" height="582" alt="image" src="https://github.com/user-attachments/assets/b9cf484d-b998-40e7-971e-cb2376ce1b3e" />
 ___
-<img width="1101" height="582" alt="image" src="https://github.com/user-attachments/assets/d65340a7-86a3-4844-bf47-7534bd870437" />
-___
 <img width="601" height="259" alt="image" src="https://github.com/user-attachments/assets/dd9fb07a-9e69-4a7b-9a29-45ff961cbe4a" />
 ___
-<img width="708" height="272" alt="image" src="https://github.com/user-attachments/assets/e255de1d-6c5d-41ce-b831-ec144274dbe0" />
 
 
 
