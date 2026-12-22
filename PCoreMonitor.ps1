@@ -11,7 +11,7 @@
 .EXAMPLE
     .\PCoreMonitor.ps1 -Menu
 .NOTES
-    Version 2.0.0. Requires 64-bit Windows PowerShell 5.1.
+    Version 2.1.0. Requires 64-bit Windows PowerShell 5.1.
 #>
 [CmdletBinding()]
 param(
@@ -22,7 +22,7 @@ param(
 Set-StrictMode -Version 2.0
 $ErrorActionPreference = "Stop"
 
-$Version    = "2.0.0"
+$Version    = "2.1.0"
 $ValidModes = @("Auto", "P", "PNoHT", "NoLPE", "All", "Custom")
 $Config     = $null
 $Cpu        = $null

@@ -1,13 +1,11 @@
 # P-Core Affinity Monitor
 
-**Version 2.0.0** - Windows PowerShell 5.1, 64-bit
+**Version 2.1.0** - Windows PowerShell 5.1, 64-bit
 
 Keeps your games on the right cores of a hybrid CPU (P-cores, E-cores, LP E-cores).
 It was written for FiveM, and you can add any other game.
 
 ## Features
-<img width="1097" height="573" alt="image" src="https://github.com/user-attachments/assets/3f46dc02-5388-4866-8201-5a6370b5307b" />
-<img width="888" height="541" alt="image" src="https://github.com/user-attachments/assets/9207d413-3178-4fd0-bbce-eaa990079974" />
 
 - Automatic CPU detection, including low-power E-cores
 - Add, remove and edit games from a menu, also while monitoring
@@ -30,6 +28,22 @@ It was written for FiveM, and you can add any other game.
 
 `Start.bat` uses `-ExecutionPolicy Bypass` for this one run. It does not change
 your system policy. To open the menu directly: `Start.bat -Menu`.
+
+## Start automatically (scheduled task)
+
+Put the folder where it will stay, then double-click `Install-Task.bat` and
+accept the administrator prompt (needed to create the task). The monitor then
+starts hidden at every logon and stays running.
+
+It changes `games.json`: `HideConsole` true, `ExitWhenGamesClose` false,
+`AutoStartSec` 0. `Uninstall-Task.bat` removes the task and restores them.
+
+- Moved the folder? Run `Install-Task.bat` again.
+- Changing games: end the hidden PowerShell process, run `Start.bat -Menu`,
+  then run the task again from Task Scheduler (or log on again).
+- Access denied for a game: move the folder into `Program Files` and run
+  `Install-Task.bat -Highest` from a command prompt. Editing games then needs
+  an administrator prompt.
 
 ## Controls
 
@@ -121,6 +135,8 @@ treated as P-cores. Lower-class cores with no L3 cache are treated as LP E-cores
 | File | Purpose |
 |------|---------|
 | `Start.bat` | Launcher |
+| `Install-Task.bat`, `Uninstall-Task.bat` | Add or remove the logon task |
+| `Install-Task.ps1` | Scheduled task setup |
 | `PCoreMonitor.ps1` | Config, menu and monitor |
 | `PcmTopology.cs` | CPU topology detection |
 | `tests/Test-Monitor.ps1` | Self-tests with simulated CPUs |
@@ -135,13 +151,12 @@ The exit code is the number of failed tests.
 
 ## Changelog
 
+### 2.1.0
+- Scheduled task installer and uninstaller
+
 ### 2.0.0
 - Games menu and `games.json`; several games, each with its own mode
 - LP E-core detection, and Auto mode that protects CPUs with few P-cores
 - Original affinity is restored on quit
 - Errors are reported once per process
 - Input validation, strict mode, C# split into its own file, self-tests
-
-
-Fivem made some changes so my cpu was lagging when driving fast through the world, this fixes that, and has auto detection for hybrud cpu 
-so if you ever had issues try it out, everything is open source - its just a simple tool 
